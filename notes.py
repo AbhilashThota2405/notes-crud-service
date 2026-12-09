@@ -19,3 +19,15 @@ class NotesStore:
 
     def list_notes(self):
         return [self._notes[note_id] for note_id in sorted(self._notes)]
+
+    def update_note(self, note_id, title=None, body=None):
+        if note_id not in self._notes:
+            raise KeyError(note_id)
+        if title is not None and not str(title).strip():
+            raise ValueError("Title cannot be empty or whitespace only.")
+        note = self._notes[note_id]
+        if title is not None:
+            note["title"] = title
+        if body is not None:
+            note["body"] = body
+        return note

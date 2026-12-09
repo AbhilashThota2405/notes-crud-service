@@ -44,6 +44,27 @@ class TestNotesStore(unittest.TestCase):
         self.assertEqual(notes[1]["title"], "Two")
         self.assertEqual(notes[1]["body"], "second")
 
+    def test_update_note_title_and_body(self):
+        self.store.create_note("Old", "old body")
+        updated = self.store.update_note(1, title="New", body="new body")
+        self.assertEqual(updated["title"], "New")
+        self.assertEqual(updated["body"], "new body")
+
+    def test_update_note_partial_keeps_other_fields(self):
+        self.store.create_note("Keep title", "old body")
+        updated = self.store.update_note(1, body="new body")
+        self.assertEqual(updated["title"], "Keep title")
+        self.assertEqual(updated["body"], "new body")
+
+    def test_update_note_unknown_id_raises(self):
+        with self.assertRaises(KeyError):
+            self.store.update_note(99, title="Nope")
+
+    def test_update_note_rejects_empty_title(self):
+        self.store.create_note("Valid")
+        with self.assertRaises(ValueError):
+            self.store.update_note(1, title="   ")
+
 
 if __name__ == "__main__":
     unittest.main()
