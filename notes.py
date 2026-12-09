@@ -31,3 +31,9 @@ class NotesStore:
         if body is not None:
             note["body"] = body
         return note
+
+    def delete_note(self, note_id):
+        if note_id not in self._notes:
+            raise KeyError(note_id)
+        note = self._notes.pop(note_id)
+        return note

@@ -65,6 +65,28 @@ class TestNotesStore(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.update_note(1, title="   ")
 
+    def test_delete_note_returns_deleted_note(self):
+        self.store.create_note("Meeting")
+        note = self.store.delete_note(1)
+        self.assertEqual(note["id"], 1)
+        self.assertEqual(note["title"], "Meeting")
+        self.assertEqual(note["body"], "")
+
+    def test_delete_note_removes_note_from_list(self):
+        self.store.create_note("Meeting")
+        self.store.delete_note(1)
+        self.assertEqual(self.store.list_notes(), [])
+
+    def test_delete_note_unknown_id_raises(self):
+        with self.assertRaises(KeyError):
+            self.store.delete_note(99)
+
+    def test_delete_note_does_not_affect_other_notes(self):
+        self.store.create_note("Note 1")
+        self.store.create_note("Note 2")
+        self.store.delete_note(1)
+        self.assertEqual(self.store.list_notes(), [{"id": 2, "title": "Note 2", "body": ""}])
+
 
 if __name__ == "__main__":
     unittest.main()
