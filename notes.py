@@ -16,3 +16,6 @@ class NotesStore:
         self._notes[self._next_id] = note
         self._next_id += 1
         return note
+
+    def list_notes(self):
+        return [self._notes[note_id] for note_id in sorted(self._notes)]

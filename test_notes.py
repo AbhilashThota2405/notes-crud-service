@@ -32,6 +32,18 @@ class TestNotesStore(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.create_note("   ")
 
+    def test_list_notes_empty(self):
+        self.assertEqual(self.store.list_notes(), [])
+
+    def test_list_notes_returns_all_in_order(self):
+        self.store.create_note("One")
+        self.store.create_note("Two", "second")
+        notes = self.store.list_notes()
+        self.assertEqual(len(notes), 2)
+        self.assertEqual(notes[0]["title"], "One")
+        self.assertEqual(notes[1]["title"], "Two")
+        self.assertEqual(notes[1]["body"], "second")
+
 
 if __name__ == "__main__":
     unittest.main()
