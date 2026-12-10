@@ -12,6 +12,4 @@ Build a `NotesStore` class in `notes.py`. It keeps notes in memory and uses only
 
 4. **Delete note** - `delete_note(note_id)` removes the note and returns it. An unknown id raises `KeyError`.
 
-## Demo note
-
-Feature 4 (Delete note) is intentionally left unimplemented for the harness demo.
+5. **Search notes** - `search_notes(query)` returns notes whose title or body contains the query (case-insensitive). An empty or whitespace-only query raises `ValueError`.
