@@ -87,6 +87,22 @@ class TestNotesStore(unittest.TestCase):
         self.store.delete_note(1)
         self.assertEqual(self.store.list_notes(), [{"id": 2, "title": "Note 2", "body": ""}])
 
+    def test_delete_note_raises_keyerror_for_nonexistent_id(self):
+        with self.assertRaises(KeyError):
+            self.store.delete_note(99)
+
+    def test_delete_note_returns_deleted_note_content(self):
+        self.store.create_note("Meeting", "Meeting body")
+        note = self.store.delete_note(1)
+        self.assertEqual(note["id"], 1)
+        self.assertEqual(note["title"], "Meeting")
+        self.assertEqual(note["body"], "Meeting body")
+
+    def test_delete_note_does_not_modify_other_notes(self):
+        self.store.create_note("Note 1")
+        self.store.create_note("Note 2")
+        self.store.delete_note(1)
+        self.assertEqual(self.store.list_notes(), [{"id": 2, "title": "Note 2", "body": ""}])
 
 if __name__ == "__main__":
     unittest.main()

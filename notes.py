@@ -37,3 +37,12 @@ class NotesStore:
             raise KeyError(note_id)
         note = self._notes.pop(note_id)
         return note
+
+    def search_notes(self, query):
+        if not query.strip():
+            raise ValueError("Query cannot be empty or whitespace only.")
+        results = []
+        for note in self._notes.values():
+            if query.lower() in note["title"].lower() or query.lower() in note["body"].lower():
+                results.append(note)
+        return results
