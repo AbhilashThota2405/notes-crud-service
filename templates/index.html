@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1a2332;
+      --panel: #243044;
+      --panel-2: #2c3a52;
+      --ink: #f2efe8;
+      --muted: #a9b4c7;
+      --line: #3a4a63;
+      --accent: #e8a54b;
+      --accent-ink: #1a2332;
+      --danger: #e07070;
+      --ok: #6fbf8a;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #314564 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #3b2f22 0%, transparent 45%),
+        var(--bg);
+    }
+
+    .wrap {
+      width: min(980px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 3rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .badge {
+      background: rgba(232, 165, 75, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(232, 165, 75, 0.35);
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--panel) 0%, #203049 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 1.15rem;
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.7rem 0 0.35rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232, 165, 75, 0.18);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-danger {
+      background: rgba(224, 112, 112, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(224, 112, 112, 0.35);
+    }
+
+    .status {
+      min-height: 1.25rem;
+      margin-top: 0.85rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--danger); }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 540px;
+      overflow: auto;
+      padding-right: 0.25rem;
+    }
+
+    .note {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.9rem;
+    }
+
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: start;
+    }
+
+    .note h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-family: Fraunces, Georgia, serif;
+    }
+
+    .id {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .body {
+      margin: 0.45rem 0 0.8rem;
+      color: #d7deea;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .note-actions { display: flex; gap: 0.45rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Notes</h1>
+        <p class="sub">Live demo of create, list, update, delete, and search</p>
+      </div>
+      <div class="badge">Using NotesStore</div>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <h2 id="form-title">Create note</h2>
+        <input type="hidden" id="edit-id" value="" />
+        <label for="title">Title</label>
+        <input id="title" placeholder="Sprint planning" />
+        <label for="body">Body</label>
+        <textarea id="body" placeholder="Talk through blockers and next steps"></textarea>
+        <div class="actions">
+          <button class="btn-primary" id="save-btn" type="button">Create</button>
+          <button class="btn-secondary" id="cancel-btn" type="button" hidden>Cancel edit</button>
+        </div>
+        <div class="status" id="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>All notes</h2>
+        <label for="search">Search</label>
+        <div class="actions" style="margin-top: 0;">
+          <input id="search" placeholder="Search title or body" style="flex: 1;" />
+          <button class="btn-primary" id="search-btn" type="button">Search</button>
+          <button class="btn-secondary" id="clear-search-btn" type="button">Show all</button>
+        </div>
+        <div class="status" id="list-status"></div>
+        <div class="list" id="list" style="margin-top: 0.85rem;">
+          <div class="empty">Loading…</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const titleEl = document.getElementById("title");
+    const bodyEl = document.getElementById("body");
+    const editIdEl = document.getElementById("edit-id");
+    const saveBtn = document.getElementById("save-btn");
+    const cancelBtn = document.getElementById("cancel-btn");
+    const formTitle = document.getElementById("form-title");
+    const statusEl = document.getElementById("status");
+    const listStatusEl = document.getElementById("list-status");
+    const listEl = document.getElementById("list");
+    const searchEl = document.getElementById("search");
+    const searchBtn = document.getElementById("search-btn");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+
+    function setStatus(msg, type = "") {
+      statusEl.textContent = msg || "";
+      statusEl.className = "status" + (type ? " " + type : "");
+    }
+
+    function setListStatus(msg, type = "") {
+      listStatusEl.textContent = msg || "";
+      listStatusEl.className = "status" + (type ? " " + type : "");
+    }
+
+    function resetForm() {
+      editIdEl.value = "";
+      titleEl.value = "";
+      bodyEl.value = "";
+      formTitle.textContent = "Create note";
+      saveBtn.textContent = "Create";
+      cancelBtn.hidden = true;
+    }
+
+    function renderNotes(notes, emptyMsg) {
+      if (!notes.length) {
+        listEl.innerHTML = `<div class="empty">${emptyMsg}</div>`;
+        return;
+      }
+      listEl.innerHTML = notes.map(n => `
+        <article class="note">
+          <div class="note-top">
+            <div>
+              <div class="id">#${n.id}</div>
+              <h3></h3>
+            </div>
+            <div class="note-actions">
+              <button class="btn-secondary" data-edit="${n.id}">Edit</button>
+              <button class="btn-danger" data-del="${n.id}">Delete</button>
+            </div>
+          </div>
+          <p class="body"></p>
+        </article>
+      `).join("");
+
+      [...listEl.querySelectorAll(".note")].forEach((node, i) => {
+        node.querySelector("h3").textContent = notes[i].title;
+        node.querySelector(".body").textContent = notes[i].body || "(empty body)";
+      });
+    }
+
+    async function loadNotes() {
+      const res = await fetch("/api/notes");
+      const notes = await res.json();
+      setListStatus("");
+      renderNotes(notes, "No notes yet. Create one on the left.");
+    }
+
+    async function runSearch() {
+      const q = searchEl.value;
+      setListStatus("Searching…");
+      try {
+        const res = await fetch(`/api/notes/search?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Search failed");
+        setListStatus(data.length ? `Found ${data.length} note(s)` : "No matches", data.length ? "ok" : "");
+        renderNotes(data, "No notes match that search.");
+      } catch (err) {
+        setListStatus(err.message, "err");
+      }
+    }
+
+    searchBtn.addEventListener("click", runSearch);
+    clearSearchBtn.addEventListener("click", async () => {
+      searchEl.value = "";
+      setListStatus("");
+      await loadNotes();
+    });
+    searchEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runSearch();
+    });
+
+    saveBtn.addEventListener("click", async () => {
+      const title = titleEl.value;
+      const body = bodyEl.value;
+      const editId = editIdEl.value;
+      setStatus("Saving…");
+
+      try {
+        let res;
+        if (editId) {
+          res = await fetch(`/api/notes/${editId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, body }),
+          });
+        } else {
+          res = await fetch("/api/notes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, body }),
+          });
+        }
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Request failed");
+        setStatus(editId ? `Updated note #${data.id}` : `Created note #${data.id}`, "ok");
+        resetForm();
+        await loadNotes();
+      } catch (err) {
+        setStatus(err.message, "err");
+      }
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      resetForm();
+      setStatus("");
+    });
+
+    listEl.addEventListener("click", async (e) => {
+      const editId = e.target.getAttribute("data-edit");
+      const delId = e.target.getAttribute("data-del");
+
+      if (editId) {
+        const res = await fetch("/api/notes");
+        const notes = await res.json();
+        const note = notes.find(n => String(n.id) === String(editId));
+        if (!note) return;
+        editIdEl.value = note.id;
+        titleEl.value = note.title;
+        bodyEl.value = note.body || "";
+        formTitle.textContent = `Edit note #${note.id}`;
+        saveBtn.textContent = "Save changes";
+        cancelBtn.hidden = false;
+        setStatus(`Editing note #${note.id}`);
+        titleEl.focus();
+      }
+
+      if (delId) {
+        if (!confirm(`Delete note #${delId}?`)) return;
+        setStatus("Deleting…");
+        try {
+          const res = await fetch(`/api/notes/${delId}`, { method: "DELETE" });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Delete failed");
+          setStatus(`Deleted note #${data.id}`, "ok");
+          if (editIdEl.value === String(delId)) resetForm();
+          await loadNotes();
+        } catch (err) {
+          setStatus(err.message, "err");
+        }
+      }
+    });
+
+    loadNotes().catch(err => setStatus(err.message, "err"));
+  </script>
+</body>
+</html>
